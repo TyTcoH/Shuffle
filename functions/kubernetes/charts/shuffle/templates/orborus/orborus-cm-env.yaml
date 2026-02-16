@@ -14,6 +14,7 @@ data:
   BASE_URL: "http://{{ include "shuffle.backend.name" . }}.{{ .Release.Namespace }}.svc.cluster.local:{{ .Values.backend.containerPorts.http }}"
   KUBERNETES_NAMESPACE: "{{ .Release.Namespace }}"
   REGISTRY_URL: "{{ .Values.shuffle.appRegistry }}"
+  SHUFFLE_BASE_IMAGE_NAME: "{{ .Values.shuffle.appBaseImageName }}"
 
   # Shuffle worker configuration
   SHUFFLE_WORKER_IMAGE: {{ include "shuffle.worker.image" . | quote }}
